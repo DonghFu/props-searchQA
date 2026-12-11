@@ -1,0 +1,76 @@
+defaults:
+  - ppo_trainer
+  - _self_
+
+algorithm:
+  adv_estimator: grpo
+  es_opd:
+    method: es_opd  # es_opd | sdar | grpo (all share padding correction)
+    sdar_teacher: legacy  # matched uses the exact ES-OPD context for a controlled baseline
+    teacher_source: skills  # skills | peer | outcome
+    successful_episodes_only: false  # optional guard against self-distilling failed trajectories
+    abort_on_collapse: false
+    collapse_min_best: 0.5
+    collapse_max_current: 0.1
+    collapse_patience: 2
+    skills_dir: skills/alfworld
+    skill_all: false
+    max_hint_tokens: 384
+    topk: 128
+    forward_micro_batch_size: 1
+    reuse_distribution_forward: false
+    policy_global_token_mean: false
+    aux_normalization: valid_tokens  # valid_tokens | weight_sum
+    late_stage_mode: none  # none | route_to_uniform | coef_decay
+    late_stage_start: 80
+    late_stage_end: 130
+    allow_late_stage_fork: false  # explicitly fork from a route-only checkpoint
+    coef: 0.01
+    aux_warmup_steps: 0  # No auxiliary gradient through this many updates; GRPO remains active.
+    aux_ramp_steps: 0  # Linear auxiliary ramp after warmup; zero preserves the original schedule.
+    scienceworld_audit: false  # Bounded, no-grad action/teacher diagnostics; never changes rewards.
+    schedule: entropy
+    ema_decay: 0.9
+    delta_scale: 0.02
+    granularity: token
+    routing: quadrant
+    routing_divergence: fkl
+    entropy_threshold: 0.5
+    divergence_threshold: 0.5
+    divergence_floor: 0.000001
+    gap_beta: 5.0
+    use_gap_gate: true
+    use_divergence_axis: true
+    use_intensity: true
+    selection_sharpness: 5.0
+    selection_center: 0.5
+    intensity_sharpness: 5.0
+    intensity_center: 0.5
+    q1_weight: 0.5
+    q2_weight: 0.0
+    q3_weight: 1.0
+    divergence: ab
+    adaptive_alpha: true
+    alpha_source: student
+    alpha_base: 0.1
+    alpha_slope: 0.8
+    alpha_min: 0.1
+    alpha_max: 0.9
+    fixed_alpha: 0.5
+
+actor_rollout_ref:
+  actor:
+    use_torch_compile: false
+    use_dynamic_bsz: false
+    loss_agg_mode: token-mean
+    ulysses_sequence_parallel_size: 1
+  model:
+    use_fused_kernels: false
+
+trainer:
+  resume_mode: disable
+
+env:
+  alfworld:
+    fixed_eval: false
+    eval_panel_seed: 1000

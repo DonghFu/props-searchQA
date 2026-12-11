@@ -1,0 +1,15 @@
+This project includes code from the verl project.
+
+Copyright 2023-2024 Bytedance Ltd. and/or its affiliates 
+
+Additional modifications and contributions:
+
+Copyright 2025 Nanyang Technological University (NTU), Singapore and the verl-agent (GiGPO) team.
+
+SearchQA PROPS release
+
+This release includes portions of AgentRLOPD and verl-agent, with modifications
+to the PROPS sampling and training pipeline, CPU retrieval, evaluation, and
+checkpoint recovery. The SearchQA environment includes adapted SkyRL Gym code.
+The retrieval implementation is based on Search-R1. See README.md for upstream
+repositories and separate model and dataset sources.

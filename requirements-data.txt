@@ -1,0 +1,5 @@
+huggingface-hub>=0.34,<1
+numpy==2.2.6
+omegaconf==2.3.0
+pandas>=2.2,<4
+pyarrow>=19,<26
